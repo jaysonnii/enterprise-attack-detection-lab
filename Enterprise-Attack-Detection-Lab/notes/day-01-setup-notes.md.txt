@@ -1,0 +1,165 @@
+# Day 1 Setup Notes
+
+## Date
+June 29, 2026
+
+## Project
+Enterprise Attack Detection & Incident Response Lab
+
+## Goal
+Begin building a mini enterprise Windows security lab using Windows Server, Active Directory, Windows 11, Sysmon, Splunk, PowerShell, and MITRE ATT&CK.
+
+## Completed
+- Created project folder structure
+- Created GitHub repository
+- Started README documentation
+- Downloaded the correct Windows Server 2025 Evaluation ISO
+- Created a VirtualBox VM named DC01
+- Mounted the ISO as an optical/DVD drive
+- Installed Windows Server 2025 with Desktop Experience
+- Troubleshot ISO mounting, boot, and black screen issues during installation
+- Logged into Windows Server successfully
+- Opened Server Manager
+- Renamed the server to DC01
+- Configured a static IPv4 address for DC01
+- Verified network connectivity using ping tests
+- Installed Active Directory Domain Services
+- Promoted DC01 to a domain controller
+- Created a new Active Directory forest and domain: jaylab.local
+- Opened Active Directory Users and Computers successfully
+- Created organizational units, security groups, test users, and group memberships
+
+## VM Details
+VM Name: DC01  
+Operating System: Windows Server 2025 Evaluation  
+Role: Domain Controller  
+Domain: jaylab.local  
+NetBIOS Name: JAYLAB  
+RAM:  
+CPU:  
+Disk:  
+Network:  
+
+## Issues Troubleshot
+
+### Issue 1: Wrong ISO Downloaded
+Initially selected a Windows Server LOF/OEM package ISO instead of the actual bootable Windows Server Evaluation ISO.
+
+Resolution:  
+Downloaded the correct Windows Server 2025 Evaluation ISO and mounted it as an optical/DVD drive.
+
+### Issue 2: ISO Mounted Incorrectly
+VirtualBox showed an error because the ISO was being added as a hard disk instead of an optical/DVD drive.
+
+Resolution:  
+Mounted the ISO under the VM optical drive in Storage settings.
+
+### Issue 3: Black Screen During Installation
+The VM showed a black screen during or after installation.
+
+Resolution:  
+Troubleshot the VM boot process and successfully reached the Windows Server desktop.
+
+## Static IP Configuration
+
+Configured DC01 with a static IPv4 address before installing Active Directory Domain Services.
+
+Network configuration:
+- IPv4 Address: 10.0.2.15
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 10.0.2.2
+- Preferred DNS Server: 10.0.2.15
+- Alternate DNS Server: 8.8.8.8
+
+Validation:
+- Confirmed DHCP was disabled
+- Confirmed DC01 retained the static IPv4 address
+- Successfully pinged default gateway 10.0.2.2
+- Successfully pinged google.com
+
+This confirmed DC01 had a stable network configuration and internet connectivity before being promoted to a domain controller.
+
+## Active Directory Domain Services Installation
+
+Installed Active Directory Domain Services on DC01 and promoted the server to a domain controller.
+
+Domain configuration:
+- Server: DC01
+- Domain: jaylab.local
+- NetBIOS Name: JAYLAB
+- Role: Domain Controller
+- DNS Server: Enabled
+- Global Catalog: Enabled
+
+Validation:
+- AD DS role installed successfully
+- New forest created successfully
+- Server restarted after promotion
+- Active Directory Users and Computers opened successfully
+- Domain `jaylab.local` was visible in ADUC
+
+This completed the foundation for the enterprise identity lab. DC01 now acts as the domain controller for the `jaylab.local` test environment.
+
+## Active Directory Structure
+
+Created the initial Active Directory organizational structure for the lab.
+
+Organizational Units created:
+- IT
+- Engineering
+- Sales
+- Disabled Users
+- Service Accounts
+
+Security groups created:
+- IT-Support
+- Engineering-Users
+- Sales-Users
+
+Test users created:
+- amorgan
+- pshah
+- dbrooks
+- test.lockout
+
+Group memberships configured:
+- amorgan added to IT-Support
+- pshah added to Engineering-Users
+- dbrooks added to Sales-Users
+- test.lockout left as a standard test account for failed login and account lockout testing
+
+Purpose:  
+This structure simulates a small enterprise environment with departments, security groups, and test user accounts. These accounts will be used later for onboarding/offboarding automation, failed login testing, account lockout investigation, Splunk detection scenarios, and incident response documentation.
+
+## Screenshots Collected
+- screenshots/day-01/dc01-server-manager-dashboard.png
+- screenshots/day-01/dc01-renamed-confirmation.png
+- screenshots/day-01/dc01-static-ip-ipconfig.png
+- screenshots/day-01/dc01-connectivity-test.png
+- screenshots/day-01/ad-users-and-computers-jaylab.png
+- screenshots/day-01/ad-ou-structure-created.png
+- screenshots/day-01/ad-users-and-groups-created.png
+
+## Day 1 Summary
+
+Day 1 established the core identity infrastructure for the lab. DC01 was installed, configured with a static IP address, promoted to a domain controller, and used to create the first Active Directory users, groups, and organizational units.
+
+This creates the foundation for future scenarios involving:
+- Domain-joined Windows workstation setup
+- User onboarding and offboarding automation
+- Failed login investigation
+- Account lockout investigation
+- PowerShell activity detection
+- User discovery simulation
+- Splunk log ingestion and detection
+- MITRE ATT&CK mapping
+- Incident response documentation
+
+## Next Steps
+- Create or prepare the Windows 11 workstation VM
+- Rename Windows 11 workstation to WIN11-CLIENT01
+- Configure Windows 11 DNS to point to DC01
+- Join Windows 11 workstation to `jaylab.local`
+- Log in using a domain user account
+- Validate domain connectivity
+- Begin failed login and account lockout testing
